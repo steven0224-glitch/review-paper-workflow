@@ -4,7 +4,7 @@
 
 Korean title: 저온 플라즈마와 합성 미생물의 융합 기반 플라스틱 분해 기술 리뷰
 
-Author: Chanui Jung, Chemical and Biological Engineering, Sogang University. 26 pages, final version v237 (152 revision cycles, v85 → v237).
+Author: Chaneui Jung, Chemical and Biological Engineering, Sogang University. 26 pages, final version v237 (152 revision cycles, v85 → v237).
 
 ---
 
