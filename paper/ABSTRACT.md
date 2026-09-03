@@ -1,6 +1,6 @@
 > The manuscript (`.docx`) itself is not included in this repository (it is an unpublished undergraduate thesis and may be submitted later). This file contains only an English translation of the abstract and the table of contents.
 
-# A Review of Plastic Degradation Technology Based on the Fusion of Non-Thermal Plasma and Synthetic Microorganisms
+# A review of plastic degradation technology based on the fusion of non-thermal plasma and synthetic microorganisms
 
 Korean title: 저온 플라즈마와 합성 미생물의 융합 기반 플라스틱 분해 기술 리뷰
 
@@ -8,7 +8,7 @@ Author: Chaneui Jung, Chemical and Biological Engineering, Sogang University. 26
 
 ---
 
-## Table of Contents
+## Table of contents
 
 - Abstract
 - 1. Introduction
