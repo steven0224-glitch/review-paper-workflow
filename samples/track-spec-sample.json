@@ -1,0 +1,17 @@
+{
+  "track_id": "v205_A-M2_chemanalyst",
+  "target_version": "v205",
+  "description": "STAGE2 A-M2 — ChemAnalyst entry (Stage1 후 [23]) title 후 '. ; ' 비표준 구분자 정정",
+  "purpose": "ACS DB entry 포맷 정합 — title 종결 마침표 직후 빈 토큰 제거",
+  "paragraph_edits": [
+    {
+      "section": "References [23] ChemAnalyst (P126)",
+      "search": "Methyl Methacrylate, and Levodopa. ; Pricing Database",
+      "replace": "Methyl Methacrylate, and Levodopa; Pricing Database",
+      "needle": "Methyl Methacrylate, and Levodopa; Pricing Database",
+      "rationale": "title 종결 마침표 + 빈 공백 + 세미콜론 → 단순 세미콜론. ACS DB 포맷 §I.D 정합."
+    }
+  ],
+  "refs": [],
+  "tables": []
+}
