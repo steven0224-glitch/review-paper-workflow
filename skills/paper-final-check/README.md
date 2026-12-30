@@ -1,6 +1,6 @@
 # paper-final-check
 
-학술 docx 리뷰논문 최종 점검 스킬. 8축 병렬 audit + 교수 입장 평가 + 단계별 적용 prompt 자동 생성.
+학술 docx 리뷰논문을 최종 점검하는 스킬이다. 8축으로 병렬 audit을 돌리고, 교수 입장 평가와 단계별 적용 prompt를 자동으로 만든다.
 
 ## 빠른 사용법
 
@@ -14,9 +14,9 @@
 /paper-final-check --refs "C:\path" --lang en
 ```
 
-## 무엇이 산출되는가
+## 산출물
 
-`<docx_dir>\archive\reviews\<YYYYMMDD_HHMM>_audit\` 디렉터리 안에:
+`<docx_dir>\archive\reviews\<YYYYMMDD_HHMM>_audit\` 디렉터리 안에 다음 파일이 생긴다.
 
 | 파일 | 내용 |
 |------|------|
@@ -38,18 +38,18 @@
 | `agent8_math_facts.md` | 산술·수식·수치 |
 | `FINAL_REPORT.md` | 통합 보고서 (Critical/Major/Minor 분류) |
 | `PROFESSOR_EVAL.md` | 교수 입장 평가 (출판 가능성, 약점 3) |
-| `STAGE1_PROMPT.md` | Stage 1 적용 prompt — 새 세션에 그대로 입력 |
+| `STAGE1_PROMPT.md` | Stage 1 적용 prompt (새 세션에 그대로 입력) |
 | `STAGE2_PROMPT.md` | Stage 2 prompt |
 | `STAGE3_PROMPT.md` | (3-stage 일 때만) |
 
 ## 작동 원리
 
-1. **앞 점검**: docx zip 무결성, 버전 충돌, PDF refs 디렉터리, snapshot.py 존재 등 사전 가드
-2. **사전 산출물**: `probe_template.py` 로 paragraph dump + drawing 카운트 생성. `extract_ref_pdftxt.py` 로 ref PDF → page-marked .txt 사전추출 (fitz→pdfplumber→pypdf 폴백, 한글 경로 BytesIO 우회). `--figures` 시 figure-page PNG + `_index.json` 렌더.
-3. **8 에이전트 병렬 dispatch**: 각 에이전트가 자기 축에서만 검수. 다른 축 결함 무시 (중복 방지)
-4. **통합 보고서**: 8 보고서 모으고 Critical/Major/Minor 합산. 교수 입장 평가 추가
-5. **단계 분할**: Critical+Major 건수에 따라 0/1/2/3-stage 자동 결정 (전체 분기는 `scripts/stage_split_logic.md` §1 이 단일 권위). 사용자 승인 후 STAGE prompt 산출
-6. **뒤 점검**: 각 STAGE prompt 가 새 세션에서 실행될 때 needle 검증 + 회귀 검사 자동 포함
+1. 앞 점검: docx zip 무결성, 버전 충돌, PDF refs 디렉터리, snapshot.py 존재 등을 먼저 확인한다.
+2. 사전 산출물: `probe_template.py`로 paragraph dump와 drawing 카운트를 만든다. `extract_ref_pdftxt.py`로 ref PDF에서 page-marked .txt를 미리 추출한다 (fitz→pdfplumber→pypdf 폴백, 한글 경로 BytesIO 우회). `--figures`를 주면 figure-page PNG와 `_index.json`도 만든다.
+3. 8 에이전트 병렬 dispatch: 각 에이전트는 자기 축만 검수하고 다른 축의 결함은 무시한다 (중복 방지).
+4. 통합 보고서: 8개 보고서를 모아 Critical/Major/Minor를 합산하고 교수 입장 평가를 추가한다.
+5. 단계 분할: Critical+Major 건수에 따라 0/1/2/3-stage를 자동으로 정한다 (전체 분기는 `scripts/stage_split_logic.md` §1만 따른다). 사용자가 승인하면 STAGE prompt를 만든다.
+6. 뒤 점검: 각 STAGE prompt를 새 세션에서 실행할 때 needle 검증과 회귀 검사가 자동으로 포함된다.
 
 ## 디렉터리 구조
 
@@ -63,7 +63,7 @@ paper-final-check/
 └── templates/                        # FINAL_REPORT, PROFESSOR_EVAL, STAGE prompt 템플릿
 ```
 
-자세한 명세는 [SKILL.md](SKILL.md) 참조.
+자세한 명세는 [SKILL.md](SKILL.md)에 있다.
 
 ## 과거 audit 호환
 
@@ -73,12 +73,12 @@ paper-final-check/
 
 ## 정책·금지 사항
 
-스킬은 다음 사용자 정책을 자동 준수:
+이 스킬은 다음 사용자 정책을 자동으로 지킨다.
 - in-place docx 수정 금지 (patch script 경유 의무)
 - tracks JSON `target_version` 필드 누락 금지 (--simjongseol)
 - ref 연도 ≥ 2020 자동 적용 금지
 - ref PDF abstract 만으로 mismatch 판단 금지 (main-text 재확인 의무)
 - 출력 한국어 (`--lang en` 명시 시 영어)
-- 본 스킬은 read-only — patch 적용은 STAGE prompt 가 새 세션에서
+- 스킬은 read-only이고, patch는 STAGE prompt를 받은 새 세션에서 적용
 
-자세한 패턴은 `assets/recurring_mistakes.md` 참조.
+자세한 패턴은 `assets/recurring_mistakes.md`에 있다.
